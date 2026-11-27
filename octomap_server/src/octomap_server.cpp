@@ -1014,6 +1014,7 @@ void OctomapServer::filterGroundPlane(
       get_logger(), "Pointcloud in OctomapServer too small, skipping ground plane extraction");
     nonground = pc;
   } else {
+#ifdef OCTOMAP_SERVER_HAS_PCL_SEGMENTATION
     // plane detection for ground plane removal:
     pcl::ModelCoefficients::Ptr coefficients(new pcl::ModelCoefficients);
     pcl::PointIndices::Ptr inliers(new pcl::PointIndices);
@@ -1114,6 +1115,12 @@ void OctomapServer::filterGroundPlane(
     //          writer.write<PCLPoint>("ground.pcd",pc_ground, false);
     //        if (pc_nonground.size() > 0)
     //          writer.write<PCLPoint>("nonground.pcd",pc_nonground, false);
+#else
+    RCLCPP_WARN_ONCE(
+      get_logger(),
+      "PCL was built without the segmentation module: ground plane filtering is disabled");
+    nonground = pc;
+#endif
   }
 }
 

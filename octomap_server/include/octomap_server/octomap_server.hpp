@@ -37,7 +37,11 @@
 #include <pcl/sample_consensus/model_types.h>
 #pragma GCC diagnostic pop
 
+// Ground-plane filtering needs PCL's segmentation module, which some PCL builds omit.
+#if __has_include(<pcl/segmentation/sac_segmentation.h>)
 #include <pcl/segmentation/sac_segmentation.h>
+#define OCTOMAP_SERVER_HAS_PCL_SEGMENTATION 1
+#endif
 #include <pcl/io/pcd_io.h>
 #include <pcl/filters/extract_indices.h>
 #include <pcl/filters/passthrough.h>
